@@ -1,63 +1,512 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111c2e">
-<title>MarketLab — Financial Data Learning</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2150">
+<title>MarketLab Signals</title>
 <style>
-:root{--bg:#f3f6fb;--paper:#fff;--ink:#19263a;--muted:#748198;--line:#e5eaf2;--nav:#111c2e;--blue:#426be8;--teal:#159b79;--red:#d45d69;--shadow:0 8px 28px #1729440b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:226px 1fr}.side{background:var(--nav);color:#dce5f4;padding:23px 15px;display:flex;flex-direction:column;gap:27px}.brand{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:800;padding:0 8px}.logo{width:34px;height:34px;border-radius:10px;background:#426be8;display:grid;place-items:center;color:#fff}.navlabel{font-size:10px;letter-spacing:1.5px;color:#7d8ba2;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;border-radius:9px;background:transparent;color:#aebbd0;text-align:left;padding:10px 12px}.nav button.active,.nav button:hover{background:#223149;color:#fff}.sidefoot{margin-top:auto;padding:10px;color:#8796ad;font-size:11px}.main{min-width:0;padding:28px clamp(14px,3vw,38px) 45px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:21px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--blue)}h1{font-size:25px;line-height:1.2;margin:4px 0}.sub{color:var(--muted);margin:0}.simtag{font-size:11px;background:#e9f6f2;color:#16785f;border-radius:30px;padding:7px 10px;white-space:nowrap}.notice{padding:11px 13px;border:1px solid #dce6fb;background:#f2f6ff;color:#536684;border-radius:10px;font-size:11px;margin-bottom:15px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:15px}.stat span{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin:5px 0 0;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:15px}.panel{padding:17px;margin-bottom:15px;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.head h2,.panel h2{font-size:14px;margin:0}.hint{font-size:11px;color:var(--muted);margin:3px 0 0}.controls{display:flex;gap:8px;flex-wrap:wrap}select,button.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px}.primary{border:0;border-radius:8px;padding:9px 12px;background:var(--blue);color:white;font-weight:650}.chart{height:250px}.chart canvas{width:100%;height:100%}.legend{font-size:10px;color:var(--muted);margin-top:5px}.market-list{display:grid;gap:7px}.asset{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px;text-align:left;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}.asset.active{border-color:var(--blue);background:#f4f7ff}.asset b{font-size:12px}.asset small{display:block;color:var(--muted);font-size:10px}.pill{font-size:10px;border-radius:20px;background:#eff3f8;color:#62718a;padding:4px 7px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.metric{background:#f6f8fb;padding:10px;border-radius:9px}.metric span{display:block;font-size:10px;color:var(--muted)}.metric b{font-size:15px}.barrow{display:grid;grid-template-columns:80px 1fr 42px;gap:8px;align-items:center;margin:11px 0;font-size:11px}.bar{height:8px;background:#edf1f7;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}.lesson{padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:9px}.lesson b{font-size:12px}.lesson p{font-size:11px;color:var(--muted);margin:4px 0 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:22px}.hidden{display:none!important}.positive{color:var(--teal)}.negative{color:var(--red)}.footer{text-align:center;color:#8a96a8;font-size:10px;margin-top:20px}
-@media(max-width:880px){.shell{grid-template-columns:1fr}.side{padding:11px;gap:9px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}.main{padding:17px 12px 35px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.chart{height:215px}}
+:root{--bg:#eef0f8;--card:#fff;--ink:#141a33;--mut:#737b98;--line:#e4e7f2;--navy:#1a2150;--navy2:#2b3470;--blue:#4456d6;--up:#12966f;--down:#d4485a;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 90% 30%,#ddd6fb 0,transparent 45%),var(--bg) fixed}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+nav{position:fixed;left:10px;top:10px;bottom:10px;width:190px;background:var(--navy);color:#dfe3fb;border-radius:20px;padding:14px 10px;overflow-y:auto;z-index:5}
+.brand{font-weight:800;padding:2px 8px 12px}
+.nl{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8c94c4;margin:14px 8px 5px}
+nav button.tab{display:block;width:100%;text-align:left;background:none;border:0;border-radius:11px;padding:9px 10px;color:#c5cbee}
+nav button.tab.on{background:var(--navy2);color:#fff}
+nav label{display:block;font-size:11px;color:#aab1dc;margin:7px 8px 2px}
+nav select,nav input{width:100%;background:#252d63;border:1px solid #3a4486;border-radius:9px;color:#fff;padding:7px}
+nav .chk{display:flex;gap:8px;align-items:center;margin:4px 8px;font-size:12px;color:#dfe3fb}
+nav .chk input{width:auto}
+main{margin-left:210px;padding:20px 18px 50px;max-width:1100px}
+header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:28px;line-height:1.15;margin:0}
+h1 em{font-family:Georgia,serif;font-weight:400;color:var(--blue)}
+.sub{color:var(--mut);margin:4px 0 14px}
+.pill{font-size:11px;font-weight:700;border-radius:30px;padding:5px 11px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px #1a21500d;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stats .card{margin:0;padding:12px 14px}
+.stats span{font-size:11px;color:var(--mut)}
+.stats b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:0;border-radius:30px;background:var(--blue);color:#fff;font-weight:700;padding:9px 16px}
+.btn:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:30px 1.5fr 1fr 1fr 1fr 110px;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px;margin-top:8px}
+.row.sel{border-color:var(--blue);box-shadow:0 0 0 2px #4456d633}
+.row small{display:block;color:var(--mut);font-size:10px}
+.tag{font-size:10px;font-weight:800;border-radius:20px;padding:4px 8px;text-align:center;background:#eef0f8;color:var(--mut)}
+.tag.up{background:#e0f5ee;color:var(--up)}.tag.down{background:#fbe6e9;color:var(--down)}.tag.warn{background:#fcf1dc;color:var(--warn)}
+.up{color:var(--up)}.down{color:var(--down)}.mut{color:var(--mut)}
+#watch{background:#11163a;color:#e8ebff;border-color:#2b3470}
+#watch .mut,#watch small{color:#98a0cc}
+#signal{font-size:26px;font-weight:800;margin:8px 0 2px}
+#signal.up{color:#4be0b0}#signal.down{color:#ff8392}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.levels div{background:#1b2253;border-radius:11px;padding:9px}
+.levels b{display:block;font-size:15px}
+canvas{width:100%;height:240px;display:block}
+.checks div{font-size:12px;margin:3px 0}
+.dots span{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 3px 0;background:var(--down)}
+.dots span.w{background:var(--up)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll{overflow:auto}
+h3{margin:14px 0 4px;font-size:15px}
+.note{font-size:12px;border:1px solid #f0dcae;background:#fdf6e6;border-radius:12px;padding:10px 12px;margin-bottom:14px;color:#6d4c12}
+.hide{display:none}
+#menu{display:none}
+@media(max-width:760px){
+ nav{transform:translateX(-115%);transition:.2s;width:220px}
+ nav.open{transform:none;box-shadow:0 0 0 100vmax #0007}
+ main{margin:0;padding:12px 11px 40px}
+ #menu{display:inline-block;border:0;background:var(--navy);color:#fff;border-radius:11px;padding:8px 13px;margin-bottom:10px}
+ .stats,.levels{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:24px 1fr 1fr 86px}
+ .row .x{display:none}
+}
 </style>
 </head>
-<body><div class="shell">
-<aside class="side"><div class="brand"><span class="logo">M</span>MarketLab</div>
-<div><div class="navlabel">LEARN & EXPLORE</div><nav class="nav">
-<button class="active" data-page="overview">▦ &nbsp; Overview</button><button data-page="explorer">◉ &nbsp; Data Explorer</button><button data-page="concepts">▤ &nbsp; Learning Centre</button><button data-page="reports">▥ &nbsp; Research Log</button>
-</nav></div><div class="sidefoot">A safe, simulated environment for learning how financial data behaves.</div></aside>
-<main class="main">
-<header class="top"><div><div class="eyebrow">FINANCIAL DATA EDUCATION</div><h1 id="title">Market overview</h1><p class="sub" id="subtitle">Explore how prices, returns and volatility are measured.</p></div><span class="simtag">● SIMULATED DATA</span></header>
-<div class="notice">All prices and observations on this site are synthetic teaching examples, not live market quotes. This learning tool does not provide forecasts, trade signals, investment recommendations, or order execution.</div>
-<section id="page-overview">
-<div class="stats">
-<div class="card stat"><span>Dataset</span><strong id="s-asset" style="font-size:17px">Illustrative equity index</strong><small>Selected learning series</small></div>
-<div class="card stat"><span>Observations</span><strong id="s-count">250</strong><small>Synthetic daily points</small></div>
-<div class="card stat"><span>Period return</span><strong id="s-return">—</strong><small>First to last observation</small></div>
-<div class="card stat"><span>Annualised volatility</span><strong id="s-vol">—</strong><small>Historical sample statistic</small></div>
-</div>
-<div class="layout"><div>
-<section class="panel"><div class="head"><div><h2>Illustrative price history</h2><p class="hint">Synthetic time series · not actual asset prices</p></div><div class="controls"><select id="asset-select"><option value="equity">Illustrative equity index</option><option value="fx">Illustrative currency pair</option><option value="metal">Illustrative metal price</option><option value="bond">Illustrative bond index</option></select><select id="period"><option value="60">60 points</option><option value="120">120 points</option><option value="250" selected>250 points</option></select></div></div><div class="chart"><canvas id="price-chart"></canvas></div><div class="legend">━━ Synthetic closing value</div></section>
-<section class="panel"><div class="head"><div><h2>Return distribution</h2><p class="hint">How often simulated daily returns fall within each range.</p></div></div><div id="distribution"></div></section>
-</div><div>
-<section class="panel"><div class="head"><div><h2>Dataset summary</h2><p class="hint">Descriptive statistics</p></div><span class="pill">Illustrative</span></div><div class="metrics"><div class="metric"><span>Mean return</span><b id="m-mean">—</b></div><div class="metric"><span>Best day</span><b id="m-best">—</b></div><div class="metric"><span>Worst day</span><b id="m-worst">—</b></div><div class="metric"><span>Maximum drawdown</span><b id="m-dd">—</b></div><div class="metric"><span>Positive days</span><b id="m-up">—</b></div><div class="metric"><span>Negative days</span><b id="m-down">—</b></div></div></section>
-<section class="panel"><h2>What you're seeing</h2>
-<div class="lesson"><b>Return</b><p>The percentage change between two observations. Returns let us compare movements across series with different price scales.</p></div>
-<div class="lesson"><b>Volatility</b><p>A statistical measure of how spread out returns are. It describes variation in a sample; it does not tell us what happens next.</p></div>
-<div class="lesson"><b>Drawdown</b><p>The decline from a previous running peak to a later value. It is a historical description, not a prediction.</p></div>
-</section></div></div></section>
-<section id="page-explorer" class="hidden"><div class="panel"><div class="head"><div><h2>Compare synthetic datasets</h2><p class="hint">Compare return and variability calculations using the same sample length.</p></div><button class="primary" id="compare">Refresh comparison</button></div><div class="tablewrap"><table><thead><tr><th>Teaching dataset</th><th>Observations</th><th>Period return</th><th>Mean daily return</th><th>Annualised volatility</th><th>Max drawdown</th></tr></thead><tbody id="compare-body"></tbody></table></div></div></section>
-<section id="page-concepts" class="hidden"><div class="panel"><h2>Learning centre</h2><p class="hint">Short explanations of common financial-data concepts.</p>
-<div class="lesson"><b>1. Price vs return</b><p>Price is the observed level of a series. Return measures the relative change between observations. A high-priced series is not automatically performing better than a lower-priced one.</p></div>
-<div class="lesson"><b>2. Arithmetic average return</b><p>Add the periodic returns and divide by the number of periods. This is a simple summary and may differ from compounded growth over time.</p></div>
-<div class="lesson"><b>3. Compounded growth</b><p>For a sequence of returns, multiply each period's growth factor (1 + return). This demonstrates why the order and size of gains and losses matter.</p></div>
-<div class="lesson"><b>4. Standard deviation</b><p>Measures dispersion around the average return. The annualisation convention depends on the data frequency and assumptions; this demo uses 252 periods per year for daily-style data.</p></div>
-<div class="lesson"><b>5. Maximum drawdown</b><p>Measures the largest peak-to-trough percentage decline in the observed sequence. It depends on the chosen sample window.</p></div>
-<div class="lesson"><b>6. Sample size and uncertainty</b><p>A statistic calculated from a short sample can be unstable. Always state the observation count and avoid treating a historical sample as a reliable forecast.</p></div>
-</div></section>
-<section id="page-reports" class="hidden"><div class="panel"><div class="head"><div><h2>Research log</h2><p class="hint">Export the currently generated synthetic datasets and summary statistics.</p></div><button class="primary" id="export">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Dataset</th><th>Observations</th><th>Period return</th><th>Mean return</th><th>Volatility</th><th>Max drawdown</th></tr></thead><tbody id="report-body"></tbody></table></div></div></section>
-<div class="footer">MarketLab · Synthetic educational data · No live prices · No investment advice or trading features</div>
-</main></div>
+<body>
+<nav id="nav">
+  <div class="brand">✚ MarketLab</div>
+  <div class="nl">Desk</div>
+  <button class="tab on" data-p="radar">Market Radar</button>
+  <button class="tab" data-p="vault">Backtest Vault</button>
+  <button class="tab" data-p="book">Playbook</button>
+  <div class="nl">Volatility Deck</div>
+  <label class="chk"><input type="checkbox" id="classic" checked> Classic (2s ticks)</label>
+  <label class="chk"><input type="checkbox" id="turbo" checked> Turbo (1s ticks)</label>
+  <div class="nl">Signal Engine</div>
+  <label for="strategy">Strategy</label>
+  <select id="strategy">
+    <option value="auto">Auto: best per market</option>
+    <option value="pullback">Trend pullback</option>
+    <option value="momentum">Momentum (RSI)</option>
+    <option value="breakout">Breakout</option>
+  </select>
+  <label for="side">Direction</label>
+  <select id="side"><option value="0">Rise and Fall</option><option value="1">Rise only</option><option value="-1">Fall only</option></select>
+  <div class="nl">Risk Room · $1 stake</div>
+  <label for="risk">Target stop loss ($)</label><input id="risk" type="number" value="0.5" min="0.15" max="1" step="0.05">
+  <label for="rr">Reward : risk</label><select id="rr"><option value="1">1 : 1</option><option value="1.5" selected>1.5 : 1</option><option value="2">2 : 1</option></select>
+  <label for="hold">Max hold (minutes)</label><input id="hold" type="number" value="15" min="1" max="120">
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="sound"> Beep on entry</label>
+</nav>
+
+<main>
+  <button id="menu">☰ Menu</button>
+  <header>
+    <div><h1 id="title">Market <em>radar</em></h1><p class="sub">Ranked on recent behaviour against your strategy.</p></div>
+    <div><span class="pill" id="conn">Connecting…</span> <button class="btn" id="rescan">Rescan</button></div>
+  </header>
+  <div class="note">Signals come from past candles. Volatility Indices are randomly generated, so past results do not predict the next move, and commission is charged on every trade. Practise on a demo account.</div>
+
+  <section id="p-radar">
+    <div class="stats">
+      <div class="card"><span>Best ranked</span><b id="s-best">—</b></div>
+      <div class="card"><span>Recent losses / samples</span><b id="s-loss">—</b></div>
+      <div class="card"><span>Recent net per $1 trade</span><b id="s-net">—</b></div>
+      <div class="card"><span>Signals right now</span><b id="s-now">—</b></div>
+    </div>
+
+    <div class="card hide" id="watch">
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <div><b id="w-name"></b> <small id="w-strat"></small><br><small id="w-price"></small></div>
+        <div style="text-align:right"><button class="btn" id="w-close">Close</button><br><small id="w-clock"></small></div>
+      </div>
+      <div id="signal">WAIT</div>
+      <div id="w-advice" class="mut"></div>
+      <div class="levels">
+        <div><small>Multiplier</small><b id="l-mult">—</b></div>
+        <div><small>Entry price</small><b id="l-entry">—</b></div>
+        <div><small>Take profit</small><b id="l-tp">—</b></div>
+        <div><small>Stop loss</small><b id="l-sl">—</b></div>
+      </div>
+      <canvas id="chart"></canvas>
+      <div class="checks" id="w-checks"></div>
+      <div id="w-track" class="mut" style="margin-top:8px;font-size:12px"></div>
+    </div>
+
+    <div class="card">
+      <b>Ranked markets</b> <span class="mut" id="scanmsg"></span>
+      <div class="mut" style="font-size:12px">Tap a market to watch it live. "Losses" covers its last 30 backtested trades.</div>
+      <div id="rank"></div>
+    </div>
+  </section>
+
+  <section id="p-vault" class="hide">
+    <div class="card"><b>Older data vs recent data</b>
+      <p class="mut" style="margin:2px 0 8px">The first 70% of candles is "older" and picks the strategy in Auto mode. The last 30% is "recent" and was not used to pick.</p>
+      <div class="scroll"><table><thead><tr><th>Market</th><th>Strategy</th><th>Older losses / trades</th><th>Older net</th><th>Recent losses / trades</th><th>Recent net</th><th>Commission</th></tr></thead><tbody id="vault"></tbody></table></div>
+      <p><button class="btn" id="csv">Export trades (CSV)</button></p>
+    </div>
+  </section>
+
+  <section id="p-book" class="hide">
+    <div class="card">
+      <h3 style="margin-top:0">Contract mechanics</h3>
+      <p>A Multiplier follows the market: <b>Rise</b> (MULTUP) gains when price goes up, <b>Fall</b> (MULTDOWN) gains when it goes down. There is no expiry time. You close it, or take profit, stop loss or stop-out closes it.</p>
+      <p><b>Profit = stake × multiplier × price change % − commission.</b> Loss cannot exceed the stake.</p>
+      <h3>Hypothetical example</h3>
+      <p>Stake $1, multiplier ×100, commission $0.04, price 1000.00, Rise.</p>
+      <ul>
+        <li>Price moves to 1008.00 (+0.8%): 1 × 100 × 0.008 − 0.04 = <b>+$0.76</b></li>
+        <li>Price moves to 995.00 (−0.5%): 1 × 100 × −0.005 − 0.04 = <b>−$0.54</b></li>
+        <li>Price does not move: <b>−$0.04</b></li>
+      </ul>
+      <p>To break even with take profit $0.75 and stop loss $0.50, you need to win more than 0.50 ÷ (0.75 + 0.50) = <b>40%</b> of trades. On a random market the price reaches these levels in roughly that proportion or less, because commission widens the distance to profit.</p>
+      <h3>Research method</h3>
+      <ol>
+        <li>Load up to 5,000 one-minute candles per market.</li>
+        <li>A signal is read only from a closed candle. The trade opens at the next candle's open.</li>
+        <li>Stop and target are set from recent candle range (ATR). If one candle touches both, it counts as a loss.</li>
+        <li>After the max hold time the trade closes at market. One trade at a time.</li>
+        <li>A trade with net result at or below zero is counted as a loss.</li>
+        <li>Judge a strategy on the recent part it was not chosen on. Under 30 trades is too small to trust.</li>
+        <li>Backtests use candles and a fixed commission, so real fills will differ.</li>
+      </ol>
+      <h3>The strategies</h3>
+      <p><b>Trend pullback:</b> EMA 9 above EMA 21, price dips to EMA 9 and closes back above it, RSI above 50. Mirrored for Fall.<br>
+      <b>Momentum:</b> EMA 9 above EMA 21, RSI crosses above 60 (below 40 for Fall).<br>
+      <b>Breakout:</b> close above the highest high of the last 20 candles (below the lowest low for Fall).</p>
+    </div>
+  </section>
+</main>
+
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), names={equity:'Illustrative equity index',fx:'Illustrative currency pair',metal:'Illustrative metal price',bond:'Illustrative bond index'};
-let data={},active='equity';
-function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
-function makeSeries(key,n){const seeds={equity:12091,fx:8043,metal:2251,bond:9017},r=rng(seeds[key]),drifts={equity:.00035,fx:.00004,metal:.00016,bond:.00008},sigmas={equity:.010,fx:.004,metal:.008,bond:.0028};let p={equity:100,fx:1.1,metal:180,bond:100}[key],out=[];for(let i=0;i<n;i++){if(i)p*=Math.exp(drifts[key]+sigmas[key]*((r()+r()+r()+r()+r()+r())-3));out.push(p)}return out}
-function stats(a){let rs=[];for(let i=1;i<a.length;i++)rs.push(a[i]/a[i-1]-1);let mean=rs.reduce((x,y)=>x+y,0)/(rs.length||1),variance=rs.reduce((x,y)=>x+(y-mean)**2,0)/(rs.length||1),peak=a[0],dd=0;for(const p of a){peak=Math.max(peak,p);dd=Math.min(dd,p/peak-1)}return{count:a.length,period:a[a.length-1]/a[0]-1,mean,vol:Math.sqrt(variance)*Math.sqrt(252),best:Math.max(...rs),worst:Math.min(...rs),dd,up:rs.filter(x=>x>0).length,down:rs.filter(x=>x<0).length,returns:rs}}
-const pct=x=>(x*100).toFixed(2)+'%';
-function draw(canvas,arr){if(!canvas)return;let c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;canvas.width=w*d;canvas.height=h*d;c.scale(d,d);c.clearRect(0,0,w,h);if(!arr?.length)return;let lo=Math.min(...arr),hi=Math.max(...arr),pad=12,span=hi-lo||1;c.strokeStyle='#edf1f6';for(let j=1;j<5;j++){let y=j*h/5;c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.strokeStyle='#426be8';c.lineWidth=2;c.beginPath();arr.forEach((v,i)=>{let x=i/(arr.length-1)*w,y=h-pad-(v-lo)/span*(h-2*pad);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}
-function update(){const n=Number($('period').value);Object.keys(names).forEach(k=>data[k]=makeSeries(k,250));const a=data[active].slice(-n),s=stats(a);$('s-asset').textContent=names[active];$('s-count').textContent=n;$('s-return').textContent=pct(s.period);$('s-vol').textContent=pct(s.vol);$('m-mean').textContent=pct(s.mean);$('m-best').textContent=pct(s.best);$('m-worst').textContent=pct(s.worst);$('m-dd').textContent=pct(s.dd);$('m-up').textContent=s.up;$('m-down').textContent=s.down;draw($('price-chart'),a);const bins=[-Infinity,-.02,-.01,0,.01,.02,Infinity],labels=['Below -2%','-2% to -1%','-1% to 0%','0% to 1%','1% to 2%','Above 2%'];let counts=labels.map((_,i)=>s.returns.filter(x=>x>=bins[i]&&x<bins[i+1]).length),max=Math.max(1,...counts);$('distribution').innerHTML=labels.map((l,i)=>'<div class="barrow"><span>'+l+'</span><div class="bar"><i style="width:'+(counts[i]/max*100)+'%"></i></div><b>'+counts[i]+'</b></div>').join('');renderTables()}
-function renderTables(){const rows=Object.keys(names).map(k=>{let s=stats(data[k]);return '<tr><td>'+names[k]+'</td><td>'+s.count+'</td><td>'+pct(s.period)+'</td><td>'+pct(s.mean)+'</td><td>'+pct(s.vol)+'</td><td>'+pct(s.dd)+'</td></tr>'}).join('');$('compare-body').innerHTML=rows;$('report-body').innerHTML=rows}
-function page(p){document.querySelectorAll('[id^="page-"]').forEach(e=>e.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const labels={overview:['Market overview','Explore how prices, returns and volatility are measured.'],explorer:['Data explorer','Compare summary statistics across synthetic datasets.'],concepts:['Learning centre','Understand the basic language of financial data.'],reports:['Research log','Review and export the current teaching dataset.']};$('title').textContent=labels[p][0];$('subtitle').textContent=labels[p][1];if(p==='explorer'||p==='reports')renderTables()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));$('asset-select').onchange=e=>{active=e.target.value;update()};$('period').onchange=update;$('compare').onclick=()=>{update();page('explorer')};$('export').onclick=()=>{let head=['Dataset','Observations','Period return','Mean daily return','Annualised volatility','Max drawdown'];let rows=Object.keys(names).map(k=>{let s=stats(data[k]);return[names[k],s.count,s.period,s.mean,s.vol,s.dd]});let csv=[head,...rows].map(r=>r.join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='marketlab-synthetic-research.csv';a.click();URL.revokeObjectURL(a.href)};window.addEventListener('resize',()=>draw($('price-chart'),data[active].slice(-Number($('period').value))));update();
+const WSURL='wss://api.derivws.com/trading/v1/options/ws/public';
+const $=id=>document.getElementById(id);
+const MARKETS=[['R_10','Volatility 10'],['R_25','Volatility 25'],['R_50','Volatility 50'],['R_75','Volatility 75'],['R_100','Volatility 100'],['1HZ10V','Volatility 10 (1s)'],['1HZ25V','Volatility 25 (1s)'],['1HZ50V','Volatility 50 (1s)'],['1HZ75V','Volatility 75 (1s)'],['1HZ100V','Volatility 100 (1s)']];
+const NAMES={pullback:'Trend pullback',momentum:'Momentum',breakout:'Breakout'};
+const RECENT=30;
+let ws,reqId=0,pending={},store={},results=[],watching=null,scanning=false,subId=null,paper=null,tally={w:0,l:0},lastBeep=0,audio;
+
+/* ---------- connection ---------- */
+function connect(){
+  ws=new WebSocket(WSURL);
+  ws.onopen=()=>{setConn('● LIVE','up');scan().then(()=>{if(watching)watch(watching)})};
+  ws.onmessage=e=>{
+    const m=JSON.parse(e.data),p=pending[m.req_id];
+    if(p){clearTimeout(p.t);delete pending[m.req_id];m.error?p.no(new Error(m.error.message)):p.ok(m)}
+    if(m.msg_type==='ohlc'&&m.ohlc)onTick(m.ohlc);
+  };
+  ws.onclose=()=>{
+    setConn('Reconnecting…','down');subId=null;
+    Object.values(pending).forEach(p=>{clearTimeout(p.t);p.no(new Error('Connection lost'))});pending={};
+    if(watching){$('signal').textContent='WAIT';$('signal').className='';$('w-advice').textContent='Connection lost. Do not enter on old prices.'}
+    setTimeout(connect,3000);
+  };
+}
+function setConn(t,c){$('conn').textContent=t;$('conn').className='pill '+c}
+function send(msg){return new Promise((ok,no)=>{
+  if(!ws||ws.readyState!==1)return no(new Error('Not connected'));
+  const id=++reqId;
+  pending[id]={ok,no,t:setTimeout(()=>{delete pending[id];no(new Error('No reply'))},15000)};
+  ws.send(JSON.stringify({...msg,req_id:id}));
+})}
+setInterval(()=>{if(ws&&ws.readyState===1)send({ping:1}).catch(()=>{})},30000);
+
+/* ---------- indicators and strategies ---------- */
+function indicators(c){
+  const n=c.length,f=Array(n),s=Array(n),r=Array(n).fill(50),a=Array(n).fill(0);
+  let g=0,l=0;
+  for(let i=0;i<n;i++){
+    const x=c[i].close,prev=i?c[i-1].close:x;
+    f[i]=i?f[i-1]+(x-f[i-1])*2/10:x;
+    s[i]=i?s[i-1]+(x-s[i-1])*2/22:x;
+    const d=x-prev;
+    g=(g*13+Math.max(d,0))/14;l=(l*13+Math.max(-d,0))/14;
+    r[i]=g+l?100*g/(g+l):50;
+    const tr=Math.max(c[i].high-c[i].low,Math.abs(c[i].high-prev),Math.abs(c[i].low-prev));
+    a[i]=i?(a[i-1]*13+tr)/14:tr;
+  }
+  return{f,s,r,a};
+}
+/* returns the named conditions for direction d (1 rise, -1 fall) on closed candle i */
+function conditions(key,c,x,i,d){
+  const k=c[i],trend=[(d>0?'EMA 9 above EMA 21':'EMA 9 below EMA 21'),d*(x.f[i]-x.s[i])>0];
+  if(key==='pullback')return[trend,
+    ['Price pulled back to EMA 9',d>0?k.low<=x.f[i]:k.high>=x.f[i]],
+    ['Candle closed back with the trend',d*(k.close-x.f[i])>0&&d*(k.close-k.open)>0],
+    [d>0?'RSI above 50':'RSI below 50',d*(x.r[i]-50)>0]];
+  if(key==='momentum'){const lv=d>0?60:40;return[trend,
+    ['RSI just crossed '+lv,d*(x.r[i]-lv)>0&&d*(x.r[i-1]-lv)<=0]];}
+  let hi=-Infinity,lo=Infinity;
+  for(let j=i-20;j<i;j++){hi=Math.max(hi,c[j].high);lo=Math.min(lo,c[j].low)}
+  return[[d>0?'Closed above 20-candle high':'Closed below 20-candle low',d>0?k.close>hi:k.close<lo]];
+}
+function signalAt(key,c,x,i,side){
+  for(const d of[1,-1]){
+    if(side&&side!==d)continue;
+    if(conditions(key,c,x,i,d).every(z=>z[1]))return d;
+  }
+  return 0;
+}
+
+/* ---------- money: levels for a $1 stake ---------- */
+function plan(mk,entry,atr,d){
+  const risk=Math.min(1,Math.max(.15,+$('risk').value||.5)),rr=+$('rr').value;
+  const slMove=atr*1.5/entry;
+  let best=null;
+  for(const m of mk.mults){
+    const fee=m*mk.rate;               /* commission in $ on a $1 stake */
+    const sl=m*slMove+fee,tp=m*slMove*rr*(1)-fee;
+    if(sl>1||tp<.1)continue;
+    const gap=Math.abs(sl-risk);
+    if(!best||gap<best.gap)best={m,fee,sl,tp,gap};
+  }
+  if(!best)return null;
+  /* rounded to cents, as Deriv accepts them */
+  const sl=Math.round(best.sl*100)/100,tp=Math.round(best.tp*100)/100;
+  const slPx=entry-d*entry*(sl-best.fee)/best.m,tpPx=entry+d*entry*(tp+best.fee)/best.m;
+  return{m:best.m,fee:best.fee,sl,tp,slPx,tpPx,entry,d};
+}
+
+/* ---------- backtest ---------- */
+function backtest(key,mk){
+  const c=mk.candles,x=mk.ind,side=+$('side').value,hold=Math.max(1,+$('hold').value||15),trades=[];
+  for(let i=30;i<c.length-1;i++){
+    const d=signalAt(key,c,x,i,side);if(!d)continue;
+    const p=plan(mk,c[i+1].open,x.a[i],d);if(!p)continue;
+    let j=i+1,pl=null;
+    const last=Math.min(c.length-1,i+hold);
+    for(;j<=last;j++){
+      const k=c[j],hitSL=d>0?k.low<=p.slPx:k.high>=p.slPx,hitTP=d>0?k.high>=p.tpPx:k.low<=p.tpPx;
+      if(hitSL){pl=-p.sl;break}
+      if(hitTP){pl=p.tp;break}
+    }
+    if(pl===null){
+      if(last<i+hold)break;            /* data ended before the trade finished */
+      j=last;pl=Math.max(-1,p.m*d*(c[j].close-p.entry)/p.entry-p.fee);
+    }
+    trades.push({i,d,pl,entry:p.entry,time:c[i+1].epoch});
+    i=j-1;
+  }
+  return trades;
+}
+function sum(t){const losses=t.filter(z=>z.pl<=0).length,net=t.reduce((a,z)=>a+z.pl,0);return{n:t.length,losses,net,avg:t.length?net/t.length:0}}
+function evaluate(mk){
+  const split=mk.candles.length*.7|0,choice=$('strategy').value;
+  const all=(choice==='auto'?Object.keys(NAMES):[choice]).map(key=>{
+    const t=backtest(key,mk);
+    return{key,t,older:sum(t.filter(z=>z.i<split)),recent:sum(t.filter(z=>z.i>=split)),last:sum(t.slice(-RECENT))};
+  });
+  const score=r=>r.older.n>=30?r.older.avg:r.older.avg-1;
+  const b=all.sort((p,q)=>score(q)-score(p))[0];
+  const verdict=b.last.n<20?['Too few trades','warn']:b.older.avg>0&&b.recent.avg>0&&b.last.avg>0?['Held up','up']:b.last.avg>0?['Unproven','warn']:['Avoid','down'];
+  const rank=(verdict[0]==='Held up'?3:verdict[0]==='Unproven'?2:verdict[0]==='Avoid'?1:0)*10+b.last.avg;
+  return{...b,verdict,rank,mk};
+}
+
+/* ---------- scan and rank ---------- */
+const chosen=()=>MARKETS.filter(m=>$(m[0].startsWith('1HZ')?'turbo':'classic').checked);
+const parse=a=>a.map(k=>({epoch:+k.epoch,open:+k.open,high:+k.high,low:+k.low,close:+k.close}));
+/* adds newly closed candles; skips if there is a gap, which the next full scan repairs */
+function merge(mk,list){
+  list=list.slice(0,-1);
+  const last=mk.candles[mk.candles.length-1].epoch;
+  if(!list.length||list[0].epoch>last+60)return false;
+  const add=list.filter(k=>k.epoch>last);
+  if(!add.length)return false;
+  mk.candles=mk.candles.concat(add).slice(-5000);mk.ind=indicators(mk.candles);
+  return true;
+}
+async function refresh(){
+  if(scanning||!ws||ws.readyState!==1)return;
+  let changed=false;
+  for(const r of results){
+    if(r.mk.sym===watching)continue;
+    try{const h=await send({ticks_history:r.mk.sym,end:'latest',count:30,style:'candles',granularity:60});if(merge(r.mk,parse(h.candles)))changed=true}catch(e){}
+  }
+  if(changed){rank();update()}
+}
+async function load([sym,name]){
+  const h=await send({ticks_history:sym,end:'latest',count:5000,style:'candles',granularity:60});
+  const candles=parse(h.candles);
+  candles.pop();                       /* last candle is still forming */
+  if(!store[sym]||!store[sym].mults){
+    const cf=await send({contracts_for:sym});
+    const mults=cf.contracts_for.available.find(z=>z.contract_type==='MULTUP').multiplier_range.map(Number);
+    let rate=.0004,live=false;
+    try{
+      const q=await send({proposal:1,amount:1,basis:'stake',contract_type:'MULTUP',currency:'USD',multiplier:mults[0],underlying_symbol:sym});
+      const r=Number(q.proposal.commission)/100;   /* percent of stake x multiplier */
+      if(r>0&&r*mults[0]<.5){rate=r;live=true}
+    }catch(e){}
+    store[sym]={sym,name,mults,rate,live};
+  }
+  Object.assign(store[sym],{candles,ind:indicators(candles)});
+}
+async function scan(){
+  if(scanning||!ws||ws.readyState!==1)return;
+  scanning=true;$('rescan').disabled=true;
+  const list=chosen();let n=0,err='';
+  for(const m of list){
+    $('scanmsg').textContent='Scanning '+(++n)+' / '+list.length+'…';
+    try{await load(m)}catch(e){err=m[1]+': '+e.message}
+  }
+  scanning=false;$('rescan').disabled=false;
+  rank();
+  $('scanmsg').textContent=err?'· '+err:'· updated '+new Date().toLocaleTimeString();
+}
+const money=v=>(v>=0?'+':'−')+'$'+Math.abs(v).toFixed(2);
+const cls=v=>v>0?'up':'down';
+function liveDir(r){const c=r.mk.candles,i=c.length-1;return Date.now()/1000-c[i].epoch<150?signalAt(r.key,c,r.mk.ind,i,+$('side').value):0}
+function rank(){
+  results=chosen().filter(m=>store[m[0]]&&store[m[0]].candles).map(m=>evaluate(store[m[0]])).sort((a,b)=>b.rank-a.rank);
+  draw_rank();
+  $('vault').innerHTML=results.map(r=>`<tr><td>${r.mk.name}</td><td>${NAMES[r.key]}</td><td>${r.older.losses} / ${r.older.n}</td><td class="${cls(r.older.net)}">${money(r.older.net)}</td><td>${r.recent.losses} / ${r.recent.n}</td><td class="${cls(r.recent.net)}">${money(r.recent.net)}</td><td>${(r.mk.rate*100).toFixed(4)}%${r.mk.live?'':' (estimate)'}</td></tr>`).join('');
+}
+function draw_rank(){
+  let now=0;
+  $('rank').innerHTML=results.map((r,i)=>{
+    const d=liveDir(r);if(d)now++;
+    return `<button class="row${watching===r.mk.sym?' sel':''}" data-s="${r.mk.sym}">
+<b>${i+1}</b>
+<div><b>${r.mk.name}</b><small>${NAMES[r.key]}${d?` · <span class="${d>0?'up':'down'}">${d>0?'▲ RISE':'▼ FALL'} now</span>`:''}</small></div>
+<div><b>${r.last.losses} / ${r.last.n}</b><small>losses / samples</small></div>
+<div class="x"><b>${r.last.n?Math.round(100*(r.last.n-r.last.losses)/r.last.n):0}%</b><small>win rate</small></div>
+<div class="x"><b class="${cls(r.last.net)}">${money(r.last.net)}</b><small>net, $1 stakes</small></div>
+<span class="tag ${r.verdict[1]}">${r.verdict[0]}</span></button>`}).join('')||'<p class="mut">No markets to show. Tick a group under Volatility Deck.</p>';
+  const b=results[0];
+  $('s-best').textContent=b?(b.verdict[0]==='Avoid'||b.verdict[0]==='Too few trades'?'None qualify':b.mk.name):'—';
+  $('s-loss').textContent=b?b.last.losses+' / '+b.last.n:'—';
+  $('s-net').textContent=b?money(b.last.avg):'—';
+  $('s-now').textContent=now;
+}
+
+/* ---------- live watch ---------- */
+async function watch(sym){
+  const changed=watching!==sym;
+  watching=sym;
+  if(store[sym])store[sym].forming=null;
+  if(changed){paper=null;tally={w:0,l:0}}
+  $('watch').classList.remove('hide');
+  draw_rank();update();
+  if(changed)$('watch').scrollIntoView({behavior:'smooth'});
+  if(subId){send({forget:subId}).catch(()=>{});subId=null}
+  try{
+    const h=await send({ticks_history:sym,end:'latest',count:200,style:'candles',granularity:60,subscribe:1});
+    const id=h.subscription&&h.subscription.id;
+    if(watching!==sym){if(id)send({forget:id}).catch(()=>{});return}
+    subId=id;
+    if(store[sym]&&merge(store[sym],parse(h.candles))){rank();update()}
+  }catch(e){$('w-advice').textContent='Live feed failed: '+e.message}
+}
+function unwatch(){
+  if(subId)send({forget:subId}).catch(()=>{});
+  subId=watching=paper=null;$('watch').classList.add('hide');draw_rank();
+}
+function onTick(o){
+  const sym=o.symbol||o.underlying_symbol,mk=store[sym];
+  if(sym!==watching||!mk)return;
+  const t=+o.open_time,k={epoch:t,open:+o.open,high:+o.high,low:+o.low,close:+o.close};
+  if(mk.forming&&t>mk.forming.epoch&&mk.forming.epoch>mk.candles[mk.candles.length-1].epoch){
+    mk.candles.push(mk.forming);if(mk.candles.length>5000)mk.candles.shift();
+    mk.ind=indicators(mk.candles);
+    mk.forming=k;
+    rank();update(true);
+  }else{mk.forming=k;update()}
+}
+/* tracks signals shown in this window, using live prices */
+function track(px){
+  if(!paper)return;
+  const{d,slPx,tpPx}=paper,hold=(+$('hold').value||15)*60000;
+  let pl=null;
+  if(d*(px-slPx)<=0)pl=-paper.sl;else if(d*(px-tpPx)>=0)pl=paper.tp;
+  else if(Date.now()-paper.at>=hold)pl=paper.m*d*(px-paper.entry)/paper.entry-paper.fee;
+  if(pl===null)return;
+  pl>0?tally.w++:tally.l++;paper=null;
+}
+function update(newCandle){
+  const r=results.find(z=>z.mk.sym===watching);if(!r)return;
+  const mk=r.mk,c=mk.candles,x=mk.ind,i=c.length-1,px=mk.forming?mk.forming.close:c[i].close;
+  const fresh=mk.forming&&mk.forming.epoch>c[i].epoch&&Date.now()/1000-mk.forming.epoch<90;
+  track(px);
+  const sd=fresh?signalAt(r.key,c,x,i,+$('side').value):0;
+  const lean=sd||(+$('side').value||(x.f[i]>=x.s[i]?1:-1));
+  const p=plan(mk,sd?mk.forming.open:px,x.a[i],lean);
+  const age=mk.forming?Date.now()/1000-mk.forming.epoch:99;
+  /* valid only while price is still near the entry it was calculated from */
+  const moved=sd&&p?Math.abs(px-p.entry)/(Math.abs(p.entry-p.slPx)||1):0;
+  const open=sd&&p&&age<30&&moved<.25;
+  $('w-name').textContent=mk.name;
+  $('w-strat').textContent=NAMES[r.key]+' · '+r.last.losses+' losses in last '+r.last.n;
+  $('w-price').textContent='Price '+px;
+  $('w-clock').textContent=mk.forming?'Candle closes in '+Math.min(60,Math.max(0,Math.ceil(60-age)))+'s':'Waiting for ticks…';
+  $('signal').textContent=open?(sd>0?'▲ ENTER RISE':'▼ ENTER FALL'):sd?'MISSED — wait':'WAIT';
+  $('signal').className=open?(sd>0?'up':'down'):'';
+  let advice=open?'Set the take profit and stop loss shown below. Entry window: first 30 seconds of this candle.':sd?'The signal is late or price has moved. Wait for the next one.':'No signal on the last closed candle. Levels below are a preview.';
+  if(!p)advice='No multiplier fits this stop loss. Change the Risk Room settings.';
+  if(r.verdict[0]!=='Held up')advice+=' Rating: '+r.verdict[0]+' — this setup has not shown a reliable edge.';
+  $('w-advice').textContent=advice;
+  $('l-mult').textContent=p?'×'+p.m:'—';
+  const dp=String(px).split('.')[1]?.length||2;
+  $('l-entry').textContent=p?p.entry.toFixed(dp):'—';
+  $('l-tp').textContent=p?'$'+p.tp.toFixed(2)+' @ '+p.tpPx.toFixed(dp):'—';
+  $('l-sl').textContent=p?'$'+p.sl.toFixed(2)+' @ '+p.slPx.toFixed(dp):'—';
+  $('w-checks').innerHTML='<small>Checklist for '+(lean>0?'Rise':'Fall')+'</small>'+conditions(r.key,c,x,i,lean).map(z=>`<div>${z[1]?'✅':'⬜'} ${z[0]}</div>`).join('');
+  const last=r.t.slice(-RECENT);
+  $('w-track').innerHTML='Last '+last.length+' backtested trades<br><div class="dots">'+last.map(z=>`<span class="${z.pl>0?'w':''}"></span>`).join('')+'</div>Signals shown while watching: '+tally.w+' won, '+tally.l+' lost'+(paper?', 1 running':'');
+  if(newCandle&&open){
+    if(!paper)paper={...p,at:Date.now()};
+    beep();
+  }
+  chart(mk,p,sd);
+}
+function chart(mk,p,sd){
+  const cv=$('chart'),W=cv.clientWidth,H=cv.clientHeight,dp=devicePixelRatio||1,g=cv.getContext('2d');
+  cv.width=W*dp;cv.height=H*dp;g.scale(dp,dp);
+  const data=mk.candles.slice(-60).concat(mk.forming&&mk.forming.epoch>mk.candles[mk.candles.length-1].epoch?[mk.forming]:[]);
+  let lo=Math.min(...data.map(k=>k.low)),hi=Math.max(...data.map(k=>k.high));
+  if(p&&sd){lo=Math.min(lo,p.slPx,p.tpPx);hi=Math.max(hi,p.slPx,p.tpPx)}
+  const Y=v=>H-8-(v-lo)/((hi-lo)||1)*(H-16),w=W/data.length;
+  data.forEach((k,i)=>{
+    g.strokeStyle=g.fillStyle=k.close>=k.open?'#4be0b0':'#ff8392';
+    const X=i*w+w/2;g.beginPath();g.moveTo(X,Y(k.high));g.lineTo(X,Y(k.low));g.stroke();
+    g.fillRect(X-w*.35,Math.min(Y(k.open),Y(k.close)),w*.7,Math.max(1,Math.abs(Y(k.open)-Y(k.close))));
+  });
+  if(p&&sd)[[p.entry,'#fff'],[p.tpPx,'#4be0b0'],[p.slPx,'#ff8392']].forEach(([v,col])=>{
+    g.strokeStyle=col;g.setLineDash([5,4]);g.beginPath();g.moveTo(0,Y(v));g.lineTo(W,Y(v));g.stroke();g.setLineDash([]);
+  });
+}
+function beep(){
+  if(!$('sound').checked||!audio||Date.now()-lastBeep<5000)return;
+  lastBeep=Date.now();
+  const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+.25);
+}
+
+/* ---------- controls ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));
+  ['radar','vault','book'].forEach(p=>$('p-'+p).classList.toggle('hide',p!==b.dataset.p));
+  $('title').innerHTML={radar:'Market <em>radar</em>',vault:'Backtest <em>vault</em>',book:'The <em>playbook</em>'}[b.dataset.p];
+  $('nav').classList.remove('open');
+});
+$('menu').onclick=e=>{e.stopPropagation();$('nav').classList.toggle('open')};
+document.querySelector('main').addEventListener('click',()=>$('nav').classList.remove('open'));
+['strategy','side','risk','rr','hold'].forEach(id=>$(id).onchange=()=>{paper=null;tally={w:0,l:0};rank();update()});
+['classic','turbo'].forEach(id=>$(id).onchange=async()=>{
+  await scan();rank();
+  if(watching&&!results.some(r=>r.mk.sym===watching))unwatch();
+});
+$('sound').onchange=()=>{if($('sound').checked){audio=audio||new AudioContext();audio.resume()}};
+$('rank').onclick=e=>{const b=e.target.closest('.row');if(b)watch(b.dataset.s)};
+$('w-close').onclick=unwatch;
+$('rescan').onclick=()=>scan().then(()=>{if(watching)watch(watching)});
+$('csv').onclick=()=>{
+  const rows=[['market','strategy','time_utc','direction','entry','net_usd']];
+  results.forEach(r=>r.t.forEach(t=>rows.push([r.mk.name,NAMES[r.key],new Date(t.time*1000).toISOString(),t.d>0?'Rise':'Fall',t.entry,t.pl.toFixed(4)])));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(z=>z.join(',')).join('\n')],{type:'text/csv'}));a.download='marketlab-backtest.csv';a.click();
+};
+setInterval(()=>{if(watching&&store[watching])update()},1000);
+setInterval(refresh,60000);
+setInterval(()=>{scan().then(()=>{if(watching)watch(watching)})},1800000);
+connect();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
