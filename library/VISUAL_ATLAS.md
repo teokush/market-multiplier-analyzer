@@ -17,10 +17,7 @@ Shows schematic price and cloud lines. The documented central implementation use
 ## 5. Bollinger Bands and ADX
 Shows a moving centre line and volatility envelopes. Bollinger Bands describe relative dispersion; ADX estimates trend strength, while +DI/-DI add directional context. Test each component separately.
 
-## 6. Digit-distribution histogram
-Shows made-up illustrative bars solely to explain a frequency histogram. It is not actual Deriv data, not a forecast and not evidence of any digit imbalance.
-
-## 7. Future visual additions
+## 6. Future visual additions
 - Three-point pattern geometry with causal swing labels.
 - Double-top/double-bottom structure.
 - Fair Value Gap and mitigation states.
