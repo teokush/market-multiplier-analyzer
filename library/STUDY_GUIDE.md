@@ -87,15 +87,15 @@ Prior highs/lows, weekday levels and London-session false-move hypotheses depend
 ### Volume and options methods
 VPA/Wyckoff depends on the meaning of volume in each feed. Options analytics requires actual option-chain observations and instrument-specific contract metadata; OHLC alone is insufficient for Greeks, implied volatility and skew.
 
-### Tick and contract research
-Digit distribution and Deriv Rise/Fall mechanics are separate experiments. Their outcomes must not be merged into OHLC strategy-return rankings. Tick samples need an explicit null model, dependence checks and adequate sample sizes.
+### Excluded specialist content
+Product-specific contract-outcome speculation and digit-prediction tools are outside this public learning archive. The guide does not provide instructions, strategy rules or access links for those activities.
 
 ## 4. Market coverage plan
 
 - FX: EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, NZD/USD and USD/CAD.
 - Equities: liquid listed shares with corporate-action-adjusted data, exchange calendars and survivorship-aware universe construction.
 - Metals: XAU/USD and XAG/USD.
-- Synthetic indices: only where genuine historical data is available and the feed/product assumptions are documented.
+- Synthetic and contract-based products are excluded from this public learning archive.
 
 A method is not automatically compatible with every asset class. For example, FX-session hypotheses do not transfer unchanged to equities or synthetic indices.
 
@@ -115,7 +115,6 @@ A method is not automatically compatible with every asset class. For example, FX
 ## 6. Existing software roles
 
 - Central Backtester: normalized OHLCV model, deterministic historical engine, data loaders, quality checks, registry, statistics and ranking.
-- MarketLab: specialist Deriv Volatility Index research and live observation UI; no order execution.
-- TickLab: public tick observation, digit-distribution analysis and virtual calculations; no fabricated ticks when the live feed fails.
+- Specialist live-contract and digit-prediction prototypes are intentionally omitted from this public learning guide.
 
 See HANDOVER.md for the repository map, implementation overview and open follow-ups.
