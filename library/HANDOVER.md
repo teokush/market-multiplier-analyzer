@@ -5,9 +5,7 @@ Educational software research only. The central engine performs historical backt
 
 ## Repositories
 1. Central Market Strategy Backtester: https://github.com/teokush/-market-strategy-backtester
-2. MarketLab / Deriv Multipliers Analyzer: https://github.com/teokush/market-multiplier-analyzer
-   Live app: https://teokush.github.io/market-multiplier-analyzer/
-3. TickLab: https://github.com/teokush/ticklab
+2. Specialist product-specific prototypes are intentionally not linked from this teen-safe public handover.
 
 ## Asset scope
 Major FX: EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, NZD/USD, USD/CAD. Equities: liquid US-listed shares with adjusted prices, correct calendars and survivorship-aware data where possible. Metals: XAU/USD and XAG/USD. Synthetic indices: only when genuine historical OHLC/tick data exists and assumptions are documented. Do not pool incompatible products or metrics.
@@ -34,8 +32,7 @@ Major FX: EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, NZD/USD, USD/CAD. Equitie
 19. ADX / Bollinger Bands filters — Wilder ADX/+DI/-DI, Bollinger Bands and Ichimoku+ADX filter implemented; unvalidated.
 20. Round-number levels — instrument-specific scale needed.
 21. London-session false-move setup — FX session calendar and rules needed.
-22. Digit-distribution research — tick-stream experiment, separate metrics.
-23. Deriv Rise/Fall contract mechanics — tick/price + contract specification, separate experiment.
+22–23. Specialist digit-prediction and contract-outcome research — excluded from this public learning archive; no tools or practical methods are provided.
 
 Moving-average crossover is a baseline smoke-test component, not counted among the 23.
 
@@ -66,7 +63,6 @@ Original video and screenshot binaries were not all verified in the current reso
 Documentation describes normalized OHLCV candles, deterministic next-bar-open engine, timezone-aware CSV loader, Deriv candle normalizer, data-quality auditor, dataset registry, ingestion pipeline, basic statistics/ranking utilities and deterministic tests. Research components documented as implemented: moving-average crossover baseline, Hanging Man confirmation, Ichimoku, Wilder ADX, Bollinger Bands, Ichimoku+ADX filter and simplified rolling-range structure-break proxy. Recheck current source and CI before asserting current test status.
 
 ## Follow-up list
-- Retest TickLab public Deriv WebSocket connection; prior report said deployed version could not connect. Do not silently substitute random ticks.
 - Complete objective rules for methods still at specification stage.
 - Acquire and validate datasets separately for each asset class/product.
 - Run walk-forward and out-of-sample comparisons; rank only like-for-like tests.
