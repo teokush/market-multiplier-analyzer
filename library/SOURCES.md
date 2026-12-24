@@ -7,8 +7,6 @@
 - **Forex Trading Tutorial** — uploaded PDF; introductory reference, verify source/version.
 
 ## Other research leads
-- **HF AI Bot MT5 demo (~43 seconds):** notes mention balance synchronisation, data loading, AI-agent labels and high-frequency-engine branding. Labels do not prove quality or real AI.
-- **SMC PRO / V6 screenshot:** recorded fields: Bias, HTF Bias, BOS, CHoCH, Liquidity, Order Block, Fair Value Gap, Premium/Discount, Session, ATR, Volatility and Buy Score.
 - **free-for.dev:** directory of free developer services; verify current plans and limits.
 - **TutorialsPoint Forex Trading:** previously identified learning resource; exact saved page/media asset not confirmed.
 
